@@ -67,4 +67,24 @@ int main() {
         cout << "1. Register\n";
         cout << "2. Login\n";
         cout << "3. Exit\n";
-        cout << "Enter
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                registerUser();
+                break;
+            case 2:
+                loginUser();
+                break;
+            case 3:
+                cout << "Exiting Program...\n";
+                break;
+            default:
+                cout << "Invalid Choice! Try Again.\n";
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
