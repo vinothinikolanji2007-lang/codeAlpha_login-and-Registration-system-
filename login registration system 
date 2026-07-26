@@ -1,0 +1,82 @@
+import os
+import hashlib
+
+FILE_NAME = "users.txt"
+
+
+# Hash password for secure storage
+def hash_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+
+
+# Register new user
+def register():
+    username = input("Enter username: ").strip()
+    password = input("Enter password: ").strip()
+
+    # Validation
+    if not username or not password:
+        print("Error: Username and password cannot be empty.")
+        return
+
+    # Check if file exists
+    if os.path.exists(FILE_NAME):
+        with open(FILE_NAME, "r") as file:
+            for line in file:
+                stored_username, _ = line.strip().split(",")
+                if stored_username == username:
+                    print("Error: Username already exists.")
+                    return
+
+    # Store credentials
+    hashed_password = hash_password(password)
+
+    with open(FILE_NAME, "a") as file:
+        file.write(f"{username},{hashed_password}\n")
+
+    print("Registration successful!")
+
+
+# Login user
+def login():
+    username = input("Enter username: ").strip()
+    password = input("Enter password: ").strip()
+
+    if not os.path.exists(FILE_NAME):
+        print("Error: No registered users found.")
+        return
+
+    hashed_password = hash_password(password)
+
+    with open(FILE_NAME, "r") as file:
+        for line in file:
+            stored_username, stored_password = line.strip().split(",")
+
+            if stored_username == username:
+                if stored_password == hashed_password:
+                    print("Login successful! Welcome,", username)
+                else:
+                    print("Error: Incorrect password.")
+                return
+
+    print("Error: Username not found.")
+
+
+# Main Menu
+while True:
+    print("\n===== LOGIN SYSTEM =====")
+    print("1. Register")
+    print("2. Login")
+    print("3. Exit")
+
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        register()
+    elif choice == "2":
+        login()
+    elif choice == "3":
+        print("Exiting program...")
+        break
+    else:
+        print("Invalid choice. Please try again.")
